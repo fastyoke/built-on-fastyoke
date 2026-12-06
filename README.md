@@ -3,6 +3,9 @@
 An open-source gallery of complex apps built on the FastYoke SDK. Everything runs
 locally against a real FastYoke backend — **no cloud account**.
 
+## See it in action
+https://github.com/user-attachments/assets/b465729d-2f0e-46ad-b5d9-46507dd2d8d1
+
 ## Build your own with Claude
 
 This repo doubles as a **Claude Code plugin marketplace**. Add it, install the
