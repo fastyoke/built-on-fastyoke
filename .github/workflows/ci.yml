@@ -17,3 +17,5 @@ jobs:
       # e2e requires the backend image; enable once fastyoke/backend:local is pullable:
       # - run: pnpm backend:up && pnpm provision
       # - run: pnpm exec playwright install --with-deps chromium && pnpm e2e
+      - run: pnpm --filter @gallery/agent-guardrail-sandbox test
+      
