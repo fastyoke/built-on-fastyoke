@@ -1,0 +1,17 @@
+{
+  "entities": {
+    "refund_claim": [
+      { "id": "rc_headphones", "title": "RMA-1001 · Wireless headphones (right cup dead)",
+        "customer_email": "dana@acme.test", "amount": 129 },
+      { "id": "rc_espresso", "title": "RMA-1002 · Espresso machine (cracked boiler)",
+        "customer_email": "eli@globex.test", "amount": 389 },
+      { "id": "rc_laptop", "title": "RMA-1003 · Laptop (screen flicker)",
+        "customer_email": "fran@initech.test", "amount": 2400 }
+    ]
+  },
+  "jobs": [
+    { "schema": "refund_core", "state": "requested", "context": "refund_claim:rc_headphones" },
+    { "schema": "refund_core", "state": "return_label_issued", "context": "refund_claim:rc_espresso" },
+    { "schema": "refund_core", "state": "item_inspected", "context": "refund_claim:rc_laptop" }
+  ]
+}

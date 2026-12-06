@@ -1,0 +1,28 @@
+{
+  "fy_app_spec_version": "1",
+  "name": "agent-guardrail-sandbox",
+  "extension_id": "example.agent-guardrail-sandbox",
+  "entities": [
+    {
+      "name": "RefundClaim",
+      "fields": [
+        { "name": "title", "type": "string" },
+        { "name": "customer_email", "type": "string" },
+        { "name": "amount", "type": "number" }
+      ],
+      "fsm": {
+        "initial_state": "requested",
+        "states": ["requested", "return_label_issued", "item_inspected", "refund_issued", "rejected"],
+        "transitions": [
+          { "from": "requested", "to": "return_label_issued", "event": "issue_return_label", "guard": null },
+          { "from": "requested", "to": "rejected", "event": "reject_claim", "guard": null },
+          { "from": "return_label_issued", "to": "item_inspected", "event": "verify_return", "guard": null },
+          { "from": "return_label_issued", "to": "rejected", "event": "reject_damaged_return", "guard": null },
+          { "from": "item_inspected", "to": "refund_issued", "event": "disburse_refund",
+            "guard": { "<=": [ { "var": "amount" }, 500 ] } },
+          { "from": "item_inspected", "to": "rejected", "event": "reject_post_inspection", "guard": null }
+        ]
+      }
+    }
+  ]
+}

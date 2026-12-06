@@ -1,0 +1,25 @@
+{
+  "name": "refund_core",
+  "entity_name": "refund_claim",
+  "schema_json": {
+    "initial_state": "requested",
+    "states": {
+      "requested": { "name": "requested" },
+      "return_label_issued": { "name": "return_label_issued" },
+      "item_inspected": { "name": "item_inspected" },
+      "refund_issued": { "name": "refund_issued" },
+      "rejected": { "name": "rejected" }
+    },
+    "transitions": [
+      { "from": "requested", "to": "return_label_issued", "event_type": "issue_return_label" },
+      { "from": "requested", "to": "rejected", "event_type": "reject_claim" },
+      { "from": "return_label_issued", "to": "item_inspected", "event_type": "verify_return" },
+      { "from": "return_label_issued", "to": "rejected", "event_type": "reject_damaged_return" },
+      { "from": "item_inspected", "to": "refund_issued", "event_type": "disburse_refund",
+        "guard": { "<=": [ { "var": "amount" }, 500 ] } },
+      { "from": "item_inspected", "to": "rejected", "event_type": "reject_post_inspection" }
+    ],
+    "terminal_states": ["refund_issued", "rejected"],
+    "idempotency": { "parts": ["job", "event", "client_key"] }
+  }
+}
