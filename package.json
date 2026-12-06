@@ -1,6 +1,7 @@
 {
   "name": "built-on-fastyoke",
   "private": true,
+  "license": "MIT",
   "packageManager": "pnpm@10.33.4",
   "engines": { "node": ">=20" },
   "scripts": {
