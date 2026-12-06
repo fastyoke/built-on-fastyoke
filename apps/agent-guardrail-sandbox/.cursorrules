@@ -1,0 +1,5 @@
+You are working in the FastYoke Agent Guardrail Sandbox example.
+1. The workflow in `fixtures/agent-guardrail-sandbox/*.schemas.json` is the single source of truth for allowed transitions; keep `*.fy-app.json` in sync with it.
+2. After changing the workflow, validate the spec FSM with `claude-plugin/scripts/fy-validate.mjs`, re-run `pnpm provision`, then `pnpm --filter @gallery/agent-guardrail-sandbox test` and `demo`.
+3. Never mutate claim state outside `propose()` in `src/guardrail.ts`; every proposal carries a `client_key`.
+4. Read `llms.txt` before adding states, events, guards, or agent tool wrappers.

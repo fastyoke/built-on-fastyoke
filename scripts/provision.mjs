@@ -14,6 +14,7 @@ const APPS = [
   },
   { fixtures: 'fixtures/last-mile-dispatch/last-mile-dispatch' },
   { fixtures: 'fixtures/field-service/field-service' },
+  { fixtures: 'fixtures/agent-guardrail-sandbox/agent-guardrail-sandbox' },
 ];
 
 async function authenticate() {
@@ -91,7 +92,13 @@ async function spawnJobs(seed, schema, schemaId, idMap, token, tenantId) {
     const contextRecordId = idMap[job.context];
     const spawned = await api('/api/v1/tenant/jobs', { method: 'POST', token, tenantId, body: { schema_id: schemaId, context_record_id: contextRecordId } });
     for (const eventType of eventPath(schema.schema_json, job.state)) {
-      await api(`/api/v1/tenant/jobs/${spawned.id}/transition`, { method: 'POST', token, tenantId, body: { event_type: eventType, context_record_id: contextRecordId } });
+      await api(`/api/v1/tenant/jobs/${spawned.id}/transition`, { method: 'POST', token, tenantId, body: {
+        event_type: eventType,
+        context_record_id: contextRecordId,
+        // Ignored unless the workflow declares an idempotency clause naming
+        // `client_key` (refund_core does).
+        client_key: `provision:${spawned.id}:${eventType}`,
+      } });
     }
   }
 }

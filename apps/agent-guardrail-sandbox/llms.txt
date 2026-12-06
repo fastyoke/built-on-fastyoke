@@ -1,0 +1,16 @@
+# FastYoke Agent Guardrail Sandbox
+
+> An AI agent that can only propose transitions to a FastYoke workflow; the engine decides.
+
+## Rules for coding and autonomous agents
+- Never change a claim's state except through `POST /api/v1/tenant/jobs/:id/transition` (`propose()` in `src/guardrail.ts`). No direct SQL, no entity PATCH of a status field.
+- Every transition carries a `client_key`. One key per logical intent; reuse it only to retry that same intent.
+- On 400, the event is not legal from the current state: re-plan from the workflow (`planPath`).
+- On 422, a guard refused the record: block that edge and re-plan; do not retry it unchanged.
+- On 409, the key was reused for a different request: generate a new key.
+- Cancellation is not a workflow state. Use the admin override (`POST /jobs/:id/cancel`), never a `cancelled` state.
+
+## Workflow
+- Executable schema: `fixtures/agent-guardrail-sandbox/agent-guardrail-sandbox.schemas.json` (installed by `pnpm provision`).
+- Declarative spec: `fixtures/agent-guardrail-sandbox/agent-guardrail-sandbox.fy-app.json`.
+- Keep the two in sync. Validate the spec's FSM with `claude-plugin/scripts/fy-validate.mjs`, then re-run `pnpm provision` and `pnpm --filter @gallery/agent-guardrail-sandbox demo`.
