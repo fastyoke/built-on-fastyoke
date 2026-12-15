@@ -1,0 +1,32 @@
+{
+  "records": [
+    {
+      "entity": "methodology_version",
+      "id": "tilt-grid-mod-v1",
+      "state": "draft_proposed",
+      "data": {
+        "thesis_slug": "us-grid-modernization-transformers",
+        "proposed_by": "agent:thesis-builder-mcp",
+        "ruleset_hash": "sha256:9f84c2e1b7a04d33",
+        "max_single_asset_weight_bps": 2800,
+        "estimated_turnover_bps": 1400,
+        "oos_sharpe_after_costs": 1.12,
+        "lookahead_audit_passed": true
+      }
+    },
+    {
+      "entity": "methodology_version",
+      "id": "tilt-grid-mod-v2",
+      "state": "draft_proposed",
+      "data": {
+        "thesis_slug": "us-grid-modernization-transformers",
+        "proposed_by": "agent:thesis-builder-mcp",
+        "ruleset_hash": "sha256:4a19d80c55e21f09",
+        "max_single_asset_weight_bps": 1200,
+        "estimated_turnover_bps": 1350,
+        "oos_sharpe_after_costs": 1.08,
+        "lookahead_audit_passed": true
+      }
+    }
+  ]
+}

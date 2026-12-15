@@ -1,0 +1,19 @@
+{
+  "$schema": "https://fastyoke.dev/schemas/fy-app.v1.json",
+  "id": "methodology-guardrail",
+  "name": "Investment Methodology Guardrail",
+  "version": "0.1.0",
+  "description": "Audited methodology guardrail: an AI agent proposes a rules-based portfolio tilt; deterministic FSM guards enforce concentration, turnover, and out-of-sample validation before capital deployment.",
+  "primitives": [
+    "fsm-guards",
+    "jsonlogic-sandbox",
+    "append-only-audit-log",
+    "idempotent-client-key",
+    "human-override-rationale"
+  ],
+  "entities": ["methodology_version"],
+  "entry": {
+    "type": "cli",
+    "command": "pnpm --filter methodology-guardrail demo"
+  }
+}

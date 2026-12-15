@@ -1,0 +1,64 @@
+{
+  "schemas": [
+    {
+      "entity": "methodology_version",
+      "version": 1,
+      "initial_state": "draft_proposed",
+      "states": [
+        "draft_proposed",
+        "backtest_verified",
+        "approved_for_execution",
+        "rejected",
+        "suspended"
+      ],
+      "fields": {
+        "thesis_slug": { "type": "string", "required": true },
+        "proposed_by": { "type": "string", "required": true },
+        "ruleset_hash": { "type": "string", "required": true },
+        "max_single_asset_weight_bps": { "type": "integer", "required": true },
+        "estimated_turnover_bps": { "type": "integer", "required": true },
+        "oos_sharpe_after_costs": { "type": "number", "required": true },
+        "lookahead_audit_passed": { "type": "boolean", "required": true },
+        "override_rationale": { "type": "string", "required": false }
+      },
+      "transitions": [
+        {
+          "name": "verify_backtest",
+          "from": ["draft_proposed"],
+          "to": "backtest_verified",
+          "guard": {
+            "and": [
+              { "==": [{ "var": "lookahead_audit_passed" }, true] },
+              { ">=": [{ "var": "oos_sharpe_after_costs" }, 0.75] },
+              { "<=": [{ "var": "max_single_asset_weight_bps" }, 1500] },
+              { "<=": [{ "var": "estimated_turnover_bps" }, 2500] }
+            ]
+          },
+          "rejection_reason": "Failed deterministic risk/validation invariants (max weight <= 15%, turnover <= 25%, look-ahead clean, OOS Sharpe >= 0.75 after costs)."
+        },
+        {
+          "name": "promote_to_live",
+          "from": ["backtest_verified"],
+          "to": "approved_for_execution",
+          "requires_idempotency_key": true,
+          "guard": {
+            "==": [{ "var": "lookahead_audit_passed" }, true]
+          }
+        },
+        {
+          "name": "reject_proposal",
+          "from": ["draft_proposed", "backtest_verified"],
+          "to": "rejected"
+        },
+        {
+          "name": "emergency_suspend",
+          "from": ["approved_for_execution"],
+          "to": "suspended",
+          "requires_actor_role": "portfolio_risk_admin",
+          "requires_rationale": true,
+          "audit_event": "methodology.override.suspended"
+        }
+      ]
+    }
+  ]
+}

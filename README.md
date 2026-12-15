@@ -30,13 +30,14 @@ pnpm dev               # boots the app dev servers
 ```
 
 ## Apps
-| App | Port | Hero primitive | Status |
-|-----|------|----------------|--------|
-| [Support Desk](apps/support-desk) | 5201 | FSM guards · forms · realtime | skeleton |
-| [Issue Board](apps/issue-board) | 5202 | authored custom:* extension block | built |
-| [Last-Mile Dispatch](apps/last-mile-dispatch) | 5203 | FSM depth (self-loops, admin cancel) | built |
-| [Field Service](apps/field-service) | 5204 | e-signature · gated transition (Part 11) | built |
-| [Agent Guardrail Sandbox](apps/agent-guardrail-sandbox) | — (CLI) | FSM as an AI-agent guardrail · guards · idempotent retries | built |
+| App                                                                 | Port    | Hero primitive                                                                | Status   |
+|---------------------------------------------------------------------|---------|-------------------------------------------------------------------------------|----------|
+| [Agent Guardrail Sandbox](apps/agent-guardrail-sandbox)             | — (CLI) | FSM as an AI-agent guardrail · guards · idempotent retries                    | built    |
+| [Methodology Guardrail Sandbox](apps/methodology-guardrail-sandbox) | — (CLI) | FSM as an AI-agent guardrail protecting capital · guards · idempotent retries | built    |
+| [Support Desk](apps/support-desk)                                   | 5201    | FSM guards · forms · realtime                                                 | skeleton |
+| [Issue Board](apps/issue-board)                                     | 5202    | authored custom:* extension block                                             | built    |
+| [Last-Mile Dispatch](apps/last-mile-dispatch)                       | 5203    | FSM depth (self-loops, admin cancel)                                          | built    |
+| [Field Service](apps/field-service)                                 | 5204    | e-signature · gated transition (Part 11)                                      | built    |
 
 ## How each app is built
 
@@ -46,11 +47,11 @@ walkthrough and an app README.
 
 | App | Hero primitive | How it was built | README |
 |-----|----------------|------------------|--------|
+| Agent Guardrail Sandbox | **AI agent proposes, FSM decides** — illegal jumps refused, guard-gated payout, `client_key` replay | [docs/agent-guardrail-sandbox.md](docs/agent-guardrail-sandbox.md) | [readme](apps/agent-guardrail-sandbox/README.md) |
 | Support Desk | ticket FSM + timeline (forms/realtime pending) | [docs/support-desk.md](docs/support-desk.md) | [readme](apps/support-desk/README.md) |
 | Issue Board | authored `custom:kanban_board` **extension** loaded via `ExtensionRegistry`; drag = optimistic transition | [docs/issue-board.md](docs/issue-board.md) | [readme](apps/issue-board/README.md) |
 | Last-Mile Dispatch | **FSM depth** — `from == to` self-loops + admin cancel override + SVG map | [docs/last-mile-dispatch.md](docs/last-mile-dispatch.md) | [readme](apps/last-mile-dispatch/README.md) |
 | Field Service | **21 CFR Part 11 e-signature** gated transition (sign-off) | [docs/field-service.md](docs/field-service.md) | [readme](apps/field-service/README.md) |
-| Agent Guardrail Sandbox | **AI agent proposes, FSM decides** — illegal jumps refused, guard-gated payout, `client_key` replay | [docs/agent-guardrail-sandbox.md](docs/agent-guardrail-sandbox.md) | [readme](apps/agent-guardrail-sandbox/README.md) |
 
 ## Design notes
 
