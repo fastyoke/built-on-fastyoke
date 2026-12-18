@@ -13,6 +13,7 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "e2e": "playwright test",
+    "traffic:3d": "node scripts/workflow-3d-traffic.mjs",
     "reset": "docker compose down -v && docker compose up -d --wait && node scripts/provision.mjs"
   },
   "devDependencies": {

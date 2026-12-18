@@ -15,6 +15,10 @@ const APPS = [
   { fixtures: 'fixtures/last-mile-dispatch/last-mile-dispatch' },
   { fixtures: 'fixtures/field-service/field-service' },
   { fixtures: 'fixtures/agent-guardrail-sandbox/agent-guardrail-sandbox' },
+  {
+    fixtures: 'fixtures/workflow-3d-explorer/workflow-3d-explorer',
+    extension: { dir: 'extensions/workflow-3d', manifest: 'manifest.json', bundle: 'dist/bundle.mjs' },
+  },
 ];
 
 async function authenticate() {

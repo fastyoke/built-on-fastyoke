@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "shipment": [
+      {
+        "id": "shp_chi_den",
+        "title": "Chicago → Denver · pallet of bearings",
+        "origin": "Chicago, IL",
+        "destination": "Denver, CO",
+        "carrier": "Northline"
+      },
+      {
+        "id": "shp_mem_atl",
+        "title": "Memphis → Atlanta · cold-chain vaccines",
+        "origin": "Memphis, TN",
+        "destination": "Atlanta, GA",
+        "carrier": "Coldway"
+      },
+      {
+        "id": "shp_lax_phx",
+        "title": "Los Angeles → Phoenix · solar inverters",
+        "origin": "Los Angeles, CA",
+        "destination": "Phoenix, AZ",
+        "carrier": "Desert Freight"
+      },
+      {
+        "id": "shp_sea_pdx",
+        "title": "Seattle → Portland · bike frames",
+        "origin": "Seattle, WA",
+        "destination": "Portland, OR",
+        "carrier": "Cascade Haul"
+      },
+      {
+        "id": "shp_yyz_det",
+        "title": "Toronto → Detroit · auto harnesses",
+        "origin": "Toronto, ON",
+        "destination": "Detroit, MI",
+        "carrier": "Lakeshore"
+      },
+      {
+        "id": "shp_dfw_hou",
+        "title": "Dallas → Houston · server racks",
+        "origin": "Dallas, TX",
+        "destination": "Houston, TX",
+        "carrier": "Lone Star"
+      },
+      {
+        "id": "shp_bos_nyc",
+        "title": "Boston → New York · print run",
+        "origin": "Boston, MA",
+        "destination": "New York, NY",
+        "carrier": "Harbor Express"
+      },
+      {
+        "id": "shp_msp_mke",
+        "title": "Minneapolis → Milwaukee · grain samples",
+        "origin": "Minneapolis, MN",
+        "destination": "Milwaukee, WI",
+        "carrier": "Northline"
+      },
+      {
+        "id": "shp_den_slc",
+        "title": "Denver → Salt Lake City · ski bindings",
+        "origin": "Denver, CO",
+        "destination": "Salt Lake City, UT",
+        "carrier": "Cascade Haul"
+      },
+      {
+        "id": "shp_mia_orl",
+        "title": "Miami → Orlando · theme-park signage",
+        "origin": "Miami, FL",
+        "destination": "Orlando, FL",
+        "carrier": "Coldway"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "schema": "shipment_lifecycle",
+      "state": "Booked",
+      "context": "shipment:shp_chi_den"
+    },
+    {
+      "schema": "shipment_lifecycle",
+      "state": "Dispatched",
+      "context": "shipment:shp_mem_atl"
+    },
+    {
+      "schema": "shipment_lifecycle",
+      "state": "In_Transit",
+      "context": "shipment:shp_lax_phx"
+    },
+    {
+      "schema": "shipment_lifecycle",
+      "state": "In_Transit",
+      "context": "shipment:shp_sea_pdx"
+    },
+    {
+      "schema": "shipment_lifecycle",
+      "state": "Held_At_Customs",
+      "context": "shipment:shp_yyz_det"
+    },
+    {
+      "schema": "shipment_lifecycle",
+      "state": "Out_For_Delivery",
+      "context": "shipment:shp_dfw_hou"
+    },
+    {
+      "schema": "shipment_lifecycle",
+      "state": "Delivery_Failed",
+      "context": "shipment:shp_bos_nyc"
+    },
+    {
+      "schema": "shipment_lifecycle",
+      "state": "Delivered",
+      "context": "shipment:shp_msp_mke"
+    },
+    {
+      "schema": "shipment_lifecycle",
+      "state": "Returned",
+      "context": "shipment:shp_den_slc"
+    },
+    {
+      "schema": "shipment_lifecycle",
+      "state": "Booked",
+      "context": "shipment:shp_mia_orl"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "example.workflow-3d",
+  "version": "1.0.0",
+  "components": [
+    {
+      "name": "Workflow3D",
+      "block_type": "custom:workflow_3d",
+      "display_name": "3D Workflow Explorer",
+      "default_config": {
+        "schema_name": "shipment_lifecycle",
+        "entity_kind": "shipment",
+        "title_field": "title"
+      }
+    }
+  ],
+  "pages": [],
+  "required_scopes": ["data:read", "workflow:read", "workflow:execute"],
+  "fastyoke_sdk": ">=0.3.0 <1.0.0"
+}
