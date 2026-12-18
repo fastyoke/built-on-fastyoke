@@ -1,5 +1,6 @@
 import { FastYokeProvider, ExtensionProvider } from '@fastyoke/sdk';
-import { readConfig, buildFetcher, buildSocketFactory } from './fastyoke';
+import { tokenSocketFactory } from '@gallery/extension-host';
+import { readConfig, buildFetcher } from './fastyoke';
 import { ExplorerPage } from './ExplorerPage';
 
 export function App() {
@@ -9,7 +10,7 @@ export function App() {
       tenantId={cfg.tenantId}
       baseUrl={cfg.apiUrl}
       fetcher={buildFetcher(cfg.token)}
-      socketFactory={buildSocketFactory(cfg.token)}
+      socketFactory={tokenSocketFactory(cfg.token)}
     >
       <ExtensionProvider>
         <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', color: '#e2e8f0', fontFamily: 'system-ui, sans-serif' }}>

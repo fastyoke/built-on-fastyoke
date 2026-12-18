@@ -1,7 +1,7 @@
 {
   "name": "@gallery/workflow-3d",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "main": "src/index.tsx",
   "scripts": {

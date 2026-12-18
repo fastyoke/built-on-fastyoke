@@ -79,10 +79,6 @@ export class WorkflowScene {
     this.scene.fog = new THREE.FogExp2(COLORS.bg, 0.026);
     const { w, h } = this.size();
     this.camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 200);
-    // Frame the whole graph: back off far enough for its widest axis.
-    const pts = [...this.positions.values()];
-    const span = Math.max(8, ...pts.map((p) => Math.abs(p.x) * 2 + 3), ...pts.map((p) => Math.abs(p.z) * 2 + 3));
-    this.camera.position.set(0, span * 0.42, span * 0.6);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -95,6 +91,7 @@ export class WorkflowScene {
     this.controls.enableDamping = true;
     this.controls.target.set(0, 0.8, 0);
     this.controls.maxPolarAngle = Math.PI * 0.49;
+    this.fitCamera();
 
     this.scene.add(new THREE.AmbientLight(0xffffff, 0.9));
     this.scene.add(new THREE.HemisphereLight(0x93c5fd, 0x0b1120, 0.8));
@@ -433,7 +430,25 @@ export class WorkflowScene {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
+    this.fitCamera();
   };
+
+  /**
+   * Back the camera off along its fixed viewing direction until the whole
+   * graph fits the viewport, for the current aspect ratio — a narrow host
+   * panel needs a longer shot than a wide standalone page.
+   */
+  private fitCamera(): void {
+    const pts = [...this.positions.values()];
+    const halfW = Math.max(4, ...pts.map((p) => Math.abs(p.x))) + 1.8; // + station radius + loop
+    const halfD = Math.max(2, ...pts.map((p) => Math.abs(p.z))) + 2.2;
+    const vfov = THREE.MathUtils.degToRad(this.camera.fov);
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * this.camera.aspect);
+    const dist = Math.max(halfW / Math.tan(hfov / 2), (halfD * 1.4) / Math.tan(vfov / 2), 8) * 1.05;
+    const dir = new THREE.Vector3(0, 0.42, 0.6).normalize();
+    this.camera.position.copy(this.controls.target).addScaledVector(dir, dist);
+    this.camera.updateProjectionMatrix();
+  }
 
   private size() {
     return { w: Math.max(1, this.container.clientWidth), h: Math.max(1, this.container.clientHeight) };

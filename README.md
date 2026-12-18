@@ -53,7 +53,7 @@ walkthrough and an app README.
 | Issue Board | authored `custom:kanban_board` **extension** loaded via `ExtensionRegistry`; drag = optimistic transition | [docs/issue-board.md](docs/issue-board.md) | [readme](apps/issue-board/README.md) |
 | Last-Mile Dispatch | **FSM depth** — `from == to` self-loops + admin cancel override + SVG map | [docs/last-mile-dispatch.md](docs/last-mile-dispatch.md) | [readme](apps/last-mile-dispatch/README.md) |
 | Field Service | **21 CFR Part 11 e-signature** gated transition (sign-off) | [docs/field-service.md](docs/field-service.md) | [readme](apps/field-service/README.md) |
-| 3D Workflow Explorer | **any FSM in 3D** — a `custom:workflow_3d` extension (three.js bundled in) that rides live `transition` events along the graph and inspects `event_log` | [docs/workflow-3d-explorer.md](docs/workflow-3d-explorer.md) | [readme](apps/workflow-3d-explorer/README.md) |
+| 3D Workflow Explorer | **any FSM in 3D** — a `custom:workflow_3d` extension (three.js bundled in) that rides live `transition` events along the graph and inspects `event_log` | [docs/workflow-3d-explorer.md](docs/workflow-3d-explorer.md) · [walkthrough](docs/workflow-3d-walkthrough.md) | [readme](apps/workflow-3d-explorer/README.md) |
 
 ## Design notes
 

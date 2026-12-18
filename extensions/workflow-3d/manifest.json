@@ -1,6 +1,6 @@
 {
   "id": "example.workflow-3d",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "components": [
     {
       "name": "Workflow3D",
@@ -13,7 +13,16 @@
       }
     }
   ],
-  "pages": [],
-  "required_scopes": ["data:read", "workflow:read", "workflow:execute"],
+  "pages": [
+    {
+      "name": "Workflow3DPage",
+      "path": "/workflow-3d"
+    }
+  ],
+  "required_scopes": [
+    "data:read",
+    "workflow:read",
+    "workflow:execute"
+  ],
   "fastyoke_sdk": ">=0.3.0 <1.0.0"
 }

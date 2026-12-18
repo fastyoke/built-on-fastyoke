@@ -85,6 +85,9 @@ importers:
         specifier: ^11.11.4
         version: 11.11.4(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     devDependencies:
+      '@gallery/extension-host':
+        specifier: workspace:*
+        version: link:../../packages/extension-host
       '@gallery/kanban-block':
         specifier: workspace:*
         version: link:../../extensions/kanban-block
@@ -196,6 +199,9 @@ importers:
         specifier: ^11.11.4
         version: 11.11.4(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     devDependencies:
+      '@gallery/extension-host':
+        specifier: workspace:*
+        version: link:../../packages/extension-host
       '@gallery/workflow-3d':
         specifier: workspace:*
         version: link:../../extensions/workflow-3d
@@ -269,6 +275,27 @@ importers:
       vitest:
         specifier: ^2.1.0
         version: 2.1.9(@types/node@22.20.7)
+
+  packages/extension-host:
+    devDependencies:
+      '@fastyoke/sdk':
+        specifier: ^0.3.0
+        version: 0.3.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@types/react':
+        specifier: ^18.3.0
+        version: 18.3.31
+      '@types/react-dom':
+        specifier: ^18.3.0
+        version: 18.3.7(@types/react@18.3.31)
+      react:
+        specifier: ^18.3.0
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.0
+        version: 18.3.1(react@18.3.1)
+      vite:
+        specifier: ^5.4.0
+        version: 5.4.21(@types/node@22.20.7)
 
 packages:
 

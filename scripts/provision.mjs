@@ -115,6 +115,9 @@ async function uploadExtension(ext, token, tenantId) {
   form.set('manifest', manifest);
   form.set('bundle', new Blob([bundle], { type: 'text/javascript' }), 'bundle.mjs');
   const res = await fetch(`${API_URL}/api/v1/tenant/extensions`, { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: form });
+  // 409 = this exact id + version is already active (e.g. installed from
+  // Settings → Extensions, or a re-run of provision) — nothing to do.
+  if (res.status === 409) { console.log(`  = extension ${ext.dir} already installed`); return; }
   if (!res.ok) throw new Error(`extension upload → ${res.status}: ${(await res.text()).slice(0, 300)}`);
   console.log(`  ✓ uploaded extension ${ext.dir}`);
 }

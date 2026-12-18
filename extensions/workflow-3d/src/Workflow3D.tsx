@@ -10,7 +10,7 @@ interface JobView { id: string; state: string; recordId: string | null }
 
 /** A transition the backend refused. Lives only in this browser: refused
  *  transitions never reach `event_log`, so they are shown apart from it. */
-interface Refusal { at: string; event: string; from: string; to: string; status: number | string; message: string }
+interface Refusal { at: string; event: string; from: string; to: string; now: string; status: number | string; message: string }
 
 /** Rows written by an administrative bypass of the transition engine. */
 const OVERRIDE_EVENTS = new Set(['__admin_cancel__', '__merged__', '__merge_absorbed__', '__merge_applied__']);
@@ -155,15 +155,22 @@ export function Workflow3D({ config }: ExtensionBlockProps) {
       await loadHistory(job.id);
     } catch (e) {
       echoesRef.current.delete(echo);
-      // Revert cleanly, then flash the orb red where it landed.
-      commitJobs(new Map(jobsRef.current).set(job.id, { ...job, state: from }));
+      // Don't assume the job is still where we left it: a refusal usually
+      // means someone else moved it first, and their broadcast may already
+      // have been swallowed as our own echo. Ask the backend, land the orb
+      // on the authoritative state, then flash it red.
+      const fresh = await jobs.get(job.id).catch(() => null);
+      const now = fresh?.current_state ?? from;
+      commitJobs(new Map(jobsRef.current).set(job.id, { ...job, state: now }));
       sceneRef.current?.flash(job.id);
+      loadHistory(job.id).catch(() => undefined);
       const status = e instanceof ApiError ? e.status : undefined;
       const refusal: Refusal = {
         at: new Date().toISOString(),
         event: edge.event_type,
         from,
         to: edge.to,
+        now,
         status: status ?? 'network',
         message: e instanceof Error ? e.message : String(e),
       };
@@ -249,7 +256,7 @@ export function Workflow3D({ config }: ExtensionBlockProps) {
           {(refusals[selectedJob.id] ?? []).map((r, i) => (
             <Row key={`ref-${i}`} accent="#ef4444">
               <div><strong>{r.status} REFUSED</strong> · {r.event}</div>
-              <div>{r.from} → {r.to} · stayed in {r.from}</div>
+              <div>{r.from} → {r.to} · job is in {r.now}</div>
               <div style={{ color: '#fca5a5' }}>{r.message}</div>
               <div style={{ color: '#64748b' }}>this browser only — refused transitions never reach event_log</div>
             </Row>

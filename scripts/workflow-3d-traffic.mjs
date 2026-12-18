@@ -6,7 +6,6 @@
 //   pnpm traffic:3d                 # ~1 move / 1.5 s, stops after 200 moves
 //   pnpm traffic:3d -- --interval 600 --max 1000
 import { readFileSync } from 'node:fs';
-import { api } from './lib/fastyoke-admin-client.mjs';
 
 const SCHEMA = 'shipment_lifecycle';
 const MIN_ACTIVE = 5;
@@ -39,6 +38,9 @@ const CARGO = ['valve kits', 'LED panels', 'medical gloves', 'coffee beans', 'dr
 
 async function main() {
   const { token, tenantId } = readEnv();
+  // Imported only now: the client reads FASTYOKE_API_URL at module load, and
+  // readEnv() just defaulted it to the URL provision wrote to .env.local.
+  const { api } = await import('./lib/fastyoke-admin-client.mjs');
   const call = (path, opts = {}) => api(path, { token, tenantId, ...opts });
 
   const schemas = list(await call('/api/v1/tenant/schemas')).filter((s) => s.name === SCHEMA);
