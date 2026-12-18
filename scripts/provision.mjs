@@ -15,6 +15,10 @@ const APPS = [
   { fixtures: 'fixtures/last-mile-dispatch/last-mile-dispatch' },
   { fixtures: 'fixtures/field-service/field-service' },
   { fixtures: 'fixtures/agent-guardrail-sandbox/agent-guardrail-sandbox' },
+  {
+    fixtures: 'fixtures/workflow-3d-explorer/workflow-3d-explorer',
+    extension: { dir: 'extensions/workflow-3d', manifest: 'manifest.json', bundle: 'dist/bundle.mjs' },
+  },
 ];
 
 async function authenticate() {
@@ -111,6 +115,9 @@ async function uploadExtension(ext, token, tenantId) {
   form.set('manifest', manifest);
   form.set('bundle', new Blob([bundle], { type: 'text/javascript' }), 'bundle.mjs');
   const res = await fetch(`${API_URL}/api/v1/tenant/extensions`, { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: form });
+  // 409 = this exact id + version is already active (e.g. installed from
+  // Settings → Extensions, or a re-run of provision) — nothing to do.
+  if (res.status === 409) { console.log(`  = extension ${ext.dir} already installed`); return; }
   if (!res.ok) throw new Error(`extension upload → ${res.status}: ${(await res.text()).slice(0, 300)}`);
   console.log(`  ✓ uploaded extension ${ext.dir}`);
 }

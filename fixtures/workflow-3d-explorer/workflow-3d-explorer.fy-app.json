@@ -1,0 +1,103 @@
+{
+  "fy_app_spec_version": "1",
+  "name": "workflow-3d-explorer",
+  "extension_id": "example.workflow-3d",
+  "entities": [
+    {
+      "name": "Shipment",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "origin",
+          "type": "string"
+        },
+        {
+          "name": "destination",
+          "type": "string"
+        },
+        {
+          "name": "carrier",
+          "type": "string"
+        }
+      ],
+      "fsm": {
+        "initial_state": "Booked",
+        "states": [
+          "Booked",
+          "Dispatched",
+          "In_Transit",
+          "Held_At_Customs",
+          "Out_For_Delivery",
+          "Delivery_Failed",
+          "Delivered",
+          "Returned"
+        ],
+        "transitions": [
+          {
+            "from": "Booked",
+            "to": "Dispatched",
+            "event": "dispatch",
+            "guard": null
+          },
+          {
+            "from": "Dispatched",
+            "to": "In_Transit",
+            "event": "depart",
+            "guard": null
+          },
+          {
+            "from": "In_Transit",
+            "to": "In_Transit",
+            "event": "checkpoint",
+            "guard": null
+          },
+          {
+            "from": "In_Transit",
+            "to": "Held_At_Customs",
+            "event": "hold",
+            "guard": null
+          },
+          {
+            "from": "Held_At_Customs",
+            "to": "In_Transit",
+            "event": "release",
+            "guard": null
+          },
+          {
+            "from": "In_Transit",
+            "to": "Out_For_Delivery",
+            "event": "arrive_hub",
+            "guard": null
+          },
+          {
+            "from": "Out_For_Delivery",
+            "to": "Delivered",
+            "event": "deliver",
+            "guard": null
+          },
+          {
+            "from": "Out_For_Delivery",
+            "to": "Delivery_Failed",
+            "event": "fail_attempt",
+            "guard": null
+          },
+          {
+            "from": "Delivery_Failed",
+            "to": "Out_For_Delivery",
+            "event": "retry",
+            "guard": null
+          },
+          {
+            "from": "Delivery_Failed",
+            "to": "Returned",
+            "event": "return_to_sender",
+            "guard": null
+          }
+        ]
+      }
+    }
+  ]
+}

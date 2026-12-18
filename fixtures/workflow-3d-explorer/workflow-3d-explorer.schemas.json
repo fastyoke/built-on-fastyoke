@@ -1,0 +1,89 @@
+{
+  "name": "shipment_lifecycle",
+  "entity_name": "shipment",
+  "schema_json": {
+    "initial_state": "Booked",
+    "states": {
+      "Booked": {
+        "name": "Booked"
+      },
+      "Dispatched": {
+        "name": "Dispatched"
+      },
+      "In_Transit": {
+        "name": "In_Transit"
+      },
+      "Held_At_Customs": {
+        "name": "Held_At_Customs"
+      },
+      "Out_For_Delivery": {
+        "name": "Out_For_Delivery"
+      },
+      "Delivery_Failed": {
+        "name": "Delivery_Failed"
+      },
+      "Delivered": {
+        "name": "Delivered"
+      },
+      "Returned": {
+        "name": "Returned"
+      }
+    },
+    "transitions": [
+      {
+        "from": "Booked",
+        "to": "Dispatched",
+        "event_type": "dispatch"
+      },
+      {
+        "from": "Dispatched",
+        "to": "In_Transit",
+        "event_type": "depart"
+      },
+      {
+        "from": "In_Transit",
+        "to": "In_Transit",
+        "event_type": "checkpoint"
+      },
+      {
+        "from": "In_Transit",
+        "to": "Held_At_Customs",
+        "event_type": "hold"
+      },
+      {
+        "from": "Held_At_Customs",
+        "to": "In_Transit",
+        "event_type": "release"
+      },
+      {
+        "from": "In_Transit",
+        "to": "Out_For_Delivery",
+        "event_type": "arrive_hub"
+      },
+      {
+        "from": "Out_For_Delivery",
+        "to": "Delivered",
+        "event_type": "deliver"
+      },
+      {
+        "from": "Out_For_Delivery",
+        "to": "Delivery_Failed",
+        "event_type": "fail_attempt"
+      },
+      {
+        "from": "Delivery_Failed",
+        "to": "Out_For_Delivery",
+        "event_type": "retry"
+      },
+      {
+        "from": "Delivery_Failed",
+        "to": "Returned",
+        "event_type": "return_to_sender"
+      }
+    ],
+    "terminal_states": [
+      "Delivered",
+      "Returned"
+    ]
+  }
+}
