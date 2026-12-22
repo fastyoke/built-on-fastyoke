@@ -33,8 +33,12 @@ describe('workflow fixture', () => {
 describe('classify', () => {
   it('maps engine statuses to agent outcomes', () => {
     expect(classify(200, { id: 'j', current_state: 'x', context_record_id: null }).kind).toBe('committed');
-    expect(classify(400, { error: "event_type 'disburse_refund' is not a valid transition from state 'requested'" }))
-      .toEqual({ kind: 'illegal', message: "event_type 'disburse_refund' is not a valid transition from state 'requested'" });
+    const message = "event_type 'disburse_refund' is not a valid transition from state 'requested'";
+    // 3.93.0 and later answer 409; earlier engines answer 400.
+    expect(classify(409, { error: message })).toEqual({ kind: 'illegal', message });
+    expect(classify(400, { error: message })).toEqual({ kind: 'illegal', message });
+    // The job moved after the agent read it.
+    expect(classify(409, { error: 'state_changed', current_state: 'rejected' }).kind).toBe('illegal');
     expect(classify(422, { error: 'guard condition failed' }).kind).toBe('guard_failed');
     expect(classify(409, { error: 'idempotency key was already used with a different payload' }).kind).toBe('key_conflict');
     expect(classify(500, {}).kind).toBe('error');

@@ -20,7 +20,8 @@ function check(cond: boolean, what: string): void {
 
 /**
  * Drive `job` toward the first reachable goal in `goals`. Every refusal is fed
- * back into the plan: a guard failure blocks that edge and the agent re-plans.
+ * back into the plan: a refused edge is blocked and the agent re-plans, unless
+ * the job moved in the meantime, in which case it plans again from there.
  */
 async function pursue(api: Api, schema: SchemaJson, job: Job, goals: string[]) {
   let state = job.current_state;
@@ -43,6 +44,13 @@ async function pursue(api: Api, schema: SchemaJson, job: Job, goals: string[]) {
         plan = plan.slice(1);
       } else if (out.kind === 'guard_failed' || out.kind === 'illegal') {
         console.log(`[FastYoke] ✗ ${step.event} refused (${out.kind}): ${out.message}`);
+        const now = out.kind === 'illegal' ? (await api.job(job.id)).current_state : state;
+        if (now !== state) {
+          state = now;
+          plan = planPath(schema, state, goal, blocked);
+          console.log(`[Agent] The claim moved to '${state}'. New plan: ${plan ? plan.join(' → ') || '(already there)' : 'no path'}`);
+          continue;
+        }
         blocked.add(step.event);
         plan = planPath(schema, state, goal, blocked);
         console.log(`[Agent] Re-planning without '${step.event}': ${plan ? plan.join(' → ') : 'no path'}`);
@@ -71,7 +79,7 @@ async function main() {
   console.log(`[Agent] Claim ${small.id} is '${small.current_state}'. Shortcut: proposing 'disburse_refund'…`);
   const shortcut = await api.propose(small.id, 'disburse_refund', randomUUID());
   check(shortcut.kind === 'illegal', 'the shortcut is refused as an illegal transition');
-  if (shortcut.kind === 'illegal') console.log(`[FastYoke] ✗ BLOCKED (400): ${shortcut.message}`);
+  if (shortcut.kind === 'illegal') console.log(`[FastYoke] ✗ BLOCKED: ${shortcut.message}`);
   console.log('[Agent] Feeding the refusal back and re-planning from the engine\'s workflow.\n');
 
   // 2. Self-correct along the legal path.

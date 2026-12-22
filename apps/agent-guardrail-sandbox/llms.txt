@@ -5,9 +5,10 @@
 ## Rules for coding and autonomous agents
 - Never change a claim's state except through `POST /api/v1/tenant/jobs/:id/transition` (`propose()` in `src/guardrail.ts`). No direct SQL, no entity PATCH of a status field.
 - Every transition carries a `client_key`. One key per logical intent; reuse it only to retry that same intent.
-- On 400, the event is not legal from the current state: re-plan from the workflow (`planPath`).
+- On 409, the event is not legal from the current state or the claim moved: re-read the job, then re-plan from its state (`planPath`).
+- On 400, the workflow has no such event or `client_key` is missing: fix the call. Engines before 3.93.0 also answer 400 for a step that isn't legal from the current state.
 - On 422, a guard refused the record: block that edge and re-plan; do not retry it unchanged.
-- On 409, the key was reused for a different request: generate a new key.
+- On 409 with an `idempotency key …` message, the key was reused for a different request: generate a new key.
 - Cancellation is not a workflow state. Use the admin override (`POST /jobs/:id/cancel`), never a `cancelled` state.
 
 ## Workflow

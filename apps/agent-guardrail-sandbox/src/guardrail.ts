@@ -24,13 +24,24 @@ export interface Job {
 /** What the engine said about a proposed transition, in agent terms. */
 export type Outcome =
   | { kind: 'committed'; job: Job }
-  /** 400 — the event is not an edge out of the current state. */
+  /**
+   * 409 — the event is not an edge out of the job's current state, or the job
+   * moved while the agent was planning. 400 — the workflow has no such event.
+   * FastYoke before 3.93.0 answers 400 for both.
+   */
   | { kind: 'illegal'; message: string }
   /** 422 — the edge exists but its JSONLogic guard refused this record. */
   | { kind: 'guard_failed'; message: string }
   /** 409 — the idempotency key was already used for a different request. */
   | { kind: 'key_conflict'; message: string }
   | { kind: 'error'; status: number; message: string };
+
+/**
+ * 409 covers two different refusals, and only the message tells them apart.
+ * Anything that isn't about the key means "that step doesn't apply now", which
+ * is safe to re-plan because nothing was committed.
+ */
+const KEY_CONFLICT = /^idempotency key\b/i;
 
 export function classify(status: number, body: unknown): Outcome {
   const message =
@@ -40,7 +51,7 @@ export function classify(status: number, body: unknown): Outcome {
   if (status >= 200 && status < 300) return { kind: 'committed', job: body as Job };
   if (status === 400) return { kind: 'illegal', message };
   if (status === 422) return { kind: 'guard_failed', message };
-  if (status === 409) return { kind: 'key_conflict', message };
+  if (status === 409) return { kind: KEY_CONFLICT.test(message) ? 'key_conflict' : 'illegal', message };
   return { kind: 'error', status, message };
 }
 
@@ -135,6 +146,7 @@ export function client(cfg: Config) {
       ok<{ id: string }>('POST', `/entities/${entity}`, { data_payload: payload }),
     createJob: (schemaId: string, contextRecordId: string) =>
       ok<Job>('POST', '/jobs', { schema_id: schemaId, context_record_id: contextRecordId }),
+    job: (jobId: string) => ok<Job>('GET', `/jobs/${jobId}`),
     history: (jobId: string) =>
       ok<Array<{ event_type: string; from_state: string | null; to_state: string }>>('GET', `/jobs/${jobId}/history`),
     /**
