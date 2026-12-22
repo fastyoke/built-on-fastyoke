@@ -14,7 +14,8 @@
 3. **Seed** — three claims at `requested`, `return_label_issued` and
    `item_inspected` (the last one over the guard's limit).
 4. **Agent** — `apps/agent-guardrail-sandbox/src` has no UI. `guardrail.ts` maps
-   engine responses to outcomes (400 illegal, 422 guard failed, 409 key conflict)
+   engine responses to outcomes (409 illegal or key conflict, told apart by the
+   message; 422 guard failed)
    and plans the shortest legal path over the schema fetched from the backend;
    `agent.ts` runs the four scenarios and asserts each. The planner and classifier
    are unit-tested offline; the demo is the end-to-end check against the backend.

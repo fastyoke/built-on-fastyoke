@@ -35,7 +35,7 @@ The script creates two fresh claims and exits non-zero if any guardrail check
 fails, so it doubles as a smoke test:
 
 1. **Hallucinated shortcut** — `disburse_refund` straight from `requested` is
-   refused with **400** (`… is not a valid transition from state 'requested'`).
+   refused with **409** (`… is not a valid transition from state 'requested'`).
 2. **Self-correction** — the agent plans the shortest legal path from the
    workflow the backend holds (`GET /schemas`), not from a hard-coded list, and
    walks it to `refund_issued`.
@@ -52,9 +52,19 @@ fails, so it doubles as a smoke test:
 | Status | Meaning | What the agent does |
 |--------|---------|---------------------|
 | 200 | committed (or replayed for a reused key) | advance |
-| 400 | event is not an edge out of the current state | re-plan from the current state |
+| 409 | event is not an edge out of the current state, or the claim moved | re-read the claim, re-plan from its state |
+| 400 | the workflow has no such event, or `client_key` is missing | fix the call; re-plan from the workflow |
 | 422 | the edge's guard refused this record | block the edge, re-plan |
-| 409 | the `client_key` was already used for a different request | stop — use a new key per intent |
+| 409 (`idempotency key …`) | the `client_key` was already used for a different request | stop — use a new key per intent |
+
+Both kinds of 409 carry an `error` message, and `classify()` in `src/guardrail.ts`
+tells them apart by it. FastYoke before 3.93.0 answered 400, not 409, for a step
+that isn't legal from the current state; the agent handles either.
+
+Send the key in the `X-Idempotency-Key` header as well as `client_key`, as
+`propose()` does. The header replays the first response on every FastYoke
+version; some versions answer 409 to a retry that has only `client_key` once the
+claim has moved on.
 
 Idempotency is declared in the workflow
 (`"idempotency": { "parts": ["job", "event", "client_key"] }`), so the engine
