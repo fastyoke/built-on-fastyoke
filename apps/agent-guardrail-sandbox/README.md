@@ -62,8 +62,9 @@ tells them apart by it. FastYoke before 3.93.0 answered 400, not 409, for a step
 that isn't legal from the current state; the agent handles either.
 
 Send the key in the `X-Idempotency-Key` header as well as `client_key`, as
-`propose()` does. The header is what replays the first response once the claim
-has moved on; a retry with only `client_key` is refused with 409.
+`propose()` does. The header replays the first response on every FastYoke
+version; some versions answer 409 to a retry that has only `client_key` once the
+claim has moved on.
 
 Idempotency is declared in the workflow
 (`"idempotency": { "parts": ["job", "event", "client_key"] }`), so the engine
